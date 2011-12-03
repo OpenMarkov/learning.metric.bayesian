@@ -8,7 +8,6 @@ import org.junit.Before;
 import org.junit.Test;
 import org.openmarkov.core.action.AddLinkEdit;
 import org.openmarkov.core.action.InvertLinkEdit;
-import org.openmarkov.core.action.PNESupport;
 import org.openmarkov.core.action.RemoveLinkEdit;
 import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
@@ -43,13 +42,13 @@ public class BayesianMetricTest {
             variableIndex.add(new Integer(i));
         }
         
-        metric = new BayesianMetric(alpha);
+        metric = new BayesianMetric(probNet, cases, alpha);
 
 	}
 
 	@Test
 	public void testScores() {
-		double score = metric.score(probNet, cases);
+		double score = metric.score();
 		assertEquals(score, -4003.30495017, maxError);
 	}
 
@@ -58,7 +57,7 @@ public class BayesianMetricTest {
 			ProbNodeNotFoundException {
 		AddLinkEdit edition = new AddLinkEdit(probNet, 
 				probNet.getVariable("E"), probNet.getVariable("D"), true);
-		double score = metric.score(probNet, cases, edition);
+		double score = metric.score(edition);
 		assertEquals(score, 257.74000879, maxError);
 	}
 
@@ -71,7 +70,7 @@ public class BayesianMetricTest {
         
 		InvertLinkEdit edition = new InvertLinkEdit(probNet, 
 				probNet.getVariable("E"), probNet.getVariable("D"), true);
-		double score = metric.score(probNet, cases, edition);
+		double score = metric.score(edition);
 		assertEquals(score, -0.00626448, maxError);
 	}
 	
@@ -84,7 +83,7 @@ public class BayesianMetricTest {
         
 		RemoveLinkEdit edition = new RemoveLinkEdit(probNet, 
 				probNet.getVariable("D"), probNet.getVariable("E"), true);
-		double score = metric.score(probNet, cases, edition);
+		double score = metric.score(edition);
 		assertEquals(score, -257.73374431, maxError);
 	}
 }
