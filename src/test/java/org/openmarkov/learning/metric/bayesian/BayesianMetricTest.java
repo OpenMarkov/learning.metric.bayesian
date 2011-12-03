@@ -21,9 +21,9 @@ public class BayesianMetricTest {
 	
 	ProbNet probNet;
 	
-	BayesianMetric metric;
+	int[][] cases;
 	
-	private PNESupport pNESupport;
+	BayesianMetric metric;
 	
 	private double alpha = 0.5;
 	
@@ -36,23 +36,20 @@ public class BayesianMetricTest {
         ElviraDataBaseIO databaseIO = new ElviraDataBaseIO ();
         CaseDatabase database = databaseIO.load(getClass().getResource (dbFilename).getFile ());
         probNet = database.getProbNet ();
-
+        cases = database.getCases ();
+        
         ArrayList<Integer> variableIndex = new ArrayList<Integer>();
         for (int i = 0; i < probNet.getNumNodes(); i++){
             variableIndex.add(new Integer(i));
         }
         
-        metric = new BayesianMetric(probNet, database.getCases(), alpha);
-        
-        if (pNESupport == null) {
-            this.pNESupport = new PNESupport(probNet, false);
-        }
-        pNESupport.addUndoableEditListener(metric);
+        metric = new BayesianMetric(alpha);
+
 	}
 
 	@Test
 	public void testScores() {
-		double score = metric.getScore();
+		double score = metric.score(probNet, cases);
 		assertEquals(score, -4003.30495017, maxError);
 	}
 
@@ -61,7 +58,7 @@ public class BayesianMetricTest {
 			ProbNodeNotFoundException {
 		AddLinkEdit edition = new AddLinkEdit(probNet, 
 				probNet.getVariable("E"), probNet.getVariable("D"), true);
-		double score = metric.score(edition);
+		double score = metric.score(probNet, cases, edition);
 		assertEquals(score, 257.74000879, maxError);
 	}
 
@@ -70,12 +67,11 @@ public class BayesianMetricTest {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet,
 				probNet.getVariable("E"), probNet.getVariable("D"), true);
 
-		pNESupport.announceEdit(auxiliarEdition);
-        pNESupport.doEdit(auxiliarEdition);
+		probNet.doEdit (auxiliarEdition);
         
 		InvertLinkEdit edition = new InvertLinkEdit(probNet, 
 				probNet.getVariable("E"), probNet.getVariable("D"), true);
-		double score = metric.score(edition);
+		double score = metric.score(probNet, cases, edition);
 		assertEquals(score, -0.00626448, maxError);
 	}
 	
@@ -84,12 +80,11 @@ public class BayesianMetricTest {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, 
 				probNet.getVariable("D"), probNet.getVariable("E"), true);
 		
-		pNESupport.announceEdit(auxiliarEdition);
-        pNESupport.doEdit(auxiliarEdition);
+		probNet.doEdit (auxiliarEdition);
         
 		RemoveLinkEdit edition = new RemoveLinkEdit(probNet, 
 				probNet.getVariable("D"), probNet.getVariable("E"), true);
-		double score = metric.score(edition);
+		double score = metric.score(probNet, cases, edition);
 		assertEquals(score, -257.73374431, maxError);
 	}
 }
