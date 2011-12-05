@@ -19,6 +19,10 @@ import org.openmarkov.learning.algorithm.scoreAndSearch.metric.util.MathUtils;
 @MetricType(name = "Bayesian")
 public class BayesianMetric extends Metric
 {
+    //Members
+    /** Parameter alpha */
+    protected double alpha = 0.5;    
+    
     // Constructor
     /**
      * After constructing the metric, we evaluate the given net.
@@ -29,7 +33,8 @@ public class BayesianMetric extends Metric
      */
     public BayesianMetric (ProbNet probNet, int[][] cases, double alpha)
     {
-        super (probNet, cases, alpha);
+        super (probNet, cases);
+        this.alpha = alpha;
     }
 
     @Override
