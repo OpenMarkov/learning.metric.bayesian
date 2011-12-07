@@ -31,9 +31,8 @@ public class BayesianMetric extends Metric
      * @param alpha <code>double</code> alpha parameter.
      * @throws openmarkov.exceptions.NotEnoughMemoryException
      */
-    public BayesianMetric (ProbNet probNet, int[][] cases, double alpha)
+    public BayesianMetric (double alpha)
     {
-        super (probNet, cases);
         this.alpha = alpha;
     }
 

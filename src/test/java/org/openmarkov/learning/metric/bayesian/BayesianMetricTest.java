@@ -42,7 +42,8 @@ public class BayesianMetricTest {
             variableIndex.add(new Integer(i));
         }
         
-        metric = new BayesianMetric(probNet, cases, alpha);
+        metric = new BayesianMetric(alpha);
+        metric.init (probNet, cases);
 
 	}
 
