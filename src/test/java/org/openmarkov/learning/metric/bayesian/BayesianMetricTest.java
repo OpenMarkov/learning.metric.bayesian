@@ -18,7 +18,6 @@ import org.junit.Test;
 import org.openmarkov.core.action.AddLinkEdit;
 import org.openmarkov.core.action.InvertLinkEdit;
 import org.openmarkov.core.action.RemoveLinkEdit;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.NodeType;
@@ -69,8 +68,7 @@ public class BayesianMetricTest {
 	}
 
 	@Test
-	public void testScoreLinkAdded() throws NotEnoughMemoryException, 
-			ProbNodeNotFoundException {
+	public void testScoreLinkAdded() throws ProbNodeNotFoundException {
 		AddLinkEdit edition = new AddLinkEdit(probNet, 
 				probNet.getVariable("E"), probNet.getVariable("D"), true);
 		double score = metric.score(edition);
