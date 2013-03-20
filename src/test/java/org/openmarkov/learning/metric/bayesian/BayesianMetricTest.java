@@ -63,7 +63,7 @@ public class BayesianMetricTest {
 
 	@Test
 	public void testScores() {
-		double score = metric.score();
+		double score = metric.getScore();
 		assertEquals(score, -4003.30495017, maxError);
 	}
 
@@ -71,7 +71,7 @@ public class BayesianMetricTest {
 	public void testScoreLinkAdded() throws ProbNodeNotFoundException {
 		AddLinkEdit edition = new AddLinkEdit(probNet, 
 				probNet.getVariable("E"), probNet.getVariable("D"), true);
-		double score = metric.score(edition);
+		double score = metric.getScore(edition);
 		assertEquals(score, 257.74000879, maxError);
 	}
 
@@ -84,7 +84,7 @@ public class BayesianMetricTest {
         
 		InvertLinkEdit edition = new InvertLinkEdit(probNet, 
 				probNet.getVariable("E"), probNet.getVariable("D"), true);
-		double score = metric.score(edition);
+		double score = metric.getScore(edition);
 		assertEquals(score, -0.00626448, maxError);
 	}
 	
@@ -97,7 +97,7 @@ public class BayesianMetricTest {
         
 		RemoveLinkEdit edition = new RemoveLinkEdit(probNet, 
 				probNet.getVariable("D"), probNet.getVariable("E"), true);
-		double score = metric.score(edition);
+		double score = metric.getScore(edition);
 		assertEquals(score, -257.73374431, maxError);
 	}
 }
