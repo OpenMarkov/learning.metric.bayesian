@@ -48,7 +48,7 @@ public class BayesianMetricTest {
         probNet = new ProbNet ();
         for(Variable variable : database.getVariables ())
         {
-            probNet.addVariable (variable, NodeType.CHANCE);
+            probNet.addProbNode (variable, NodeType.CHANCE);
         }
         
         ArrayList<Integer> variableIndex = new ArrayList<Integer>();
