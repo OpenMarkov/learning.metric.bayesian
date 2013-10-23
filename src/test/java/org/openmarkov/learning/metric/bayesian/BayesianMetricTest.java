@@ -30,8 +30,6 @@ public class BayesianMetricTest {
 	
 	ProbNet probNet;
 	
-	int[][] cases;
-	
 	BayesianMetric metric;
 	
 	private double alpha = 0.5;
@@ -44,7 +42,6 @@ public class BayesianMetricTest {
 	public void setUp() throws Exception {
         ElviraDataBaseIO databaseIO = new ElviraDataBaseIO ();
         CaseDatabase database = databaseIO.load(getClass().getResource (dbFilename).getFile ());
-        cases = database.getCases ();
         probNet = new ProbNet ();
         for(Variable variable : database.getVariables ())
         {
@@ -57,7 +54,7 @@ public class BayesianMetricTest {
         }
         
         metric = new BayesianMetric(alpha);
-        metric.init (probNet, cases);
+        metric.init (probNet, database);
 
 	}
 
