@@ -73,7 +73,7 @@
         <dependency>
             <groupId>org.openmarkov</groupId>
             <artifactId>org.openmarkov.io.database.elvira</artifactId>
-            <version>0.1.3</version>
+            <version>0.1.4-SNAPSHOT</version>
             <scope>test</scope>
         </dependency> 	
      
