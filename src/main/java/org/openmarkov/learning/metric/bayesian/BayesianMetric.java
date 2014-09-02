@@ -30,6 +30,7 @@ public class BayesianMetric extends Metric
     //Members
     /** Parameter alpha */
     protected double alpha = 0.5;    
+    protected double logGammaAlpha = 0;
     
     // Constructor
     /**
@@ -56,6 +57,15 @@ public class BayesianMetric extends Metric
         int position = 0;
         double n_ij;
         double n_ijk;
+        
+        double scoreCorrectionAlpha = 0.0;
+        double logGammaAlpha =  MathUtils.lnGamma (alpha);
+        
+        if (alpha != 0)
+        {
+        	scoreCorrectionAlpha += MathUtils.lnGamma (numStates * alpha);
+        	scoreCorrectionAlpha -= numStates * logGammaAlpha;
+        }
 
         while (position < freq.length)
         {
@@ -63,21 +73,21 @@ public class BayesianMetric extends Metric
             // k-th state of the node
             for (int k = 0; k < numStates; k++)
             {
-                if (alpha + freq[position] != 0)
+                if (freq[position] != 0)
                 {
                     n_ijk = freq[position];
                     n_ij += n_ijk + alpha;
-                    nodeScore += (MathUtils.lnGamma (alpha + n_ijk));
+                    nodeScore += MathUtils.lnGamma (alpha + n_ijk);
+                } else if(alpha !=0)
+                {
+                    n_ij += alpha;
+                    nodeScore += logGammaAlpha;
                 }
                 position++;
             }
             if (n_ij != 0) 
                 nodeScore -= MathUtils.lnGamma (n_ij);
-            if (alpha != 0)
-            {
-                nodeScore += MathUtils.lnGamma (numStates * alpha);
-                nodeScore -= numStates * MathUtils.lnGamma (alpha);
-            }
+            nodeScore += scoreCorrectionAlpha;
         }
         return nodeScore;
     }
