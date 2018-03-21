@@ -33,8 +33,6 @@ public class BayesianMetric extends Metric
     // Constructor
     /**
      * After constructing the metric, we evaluate the given net.
-     * @param probNet <code>ProbNet</code> to evaluate.
-     * @param cases <code>double[][]</code> database cases.
      * @param alpha <code>double</code> alpha parameter.
      */
     public BayesianMetric (double alpha)
